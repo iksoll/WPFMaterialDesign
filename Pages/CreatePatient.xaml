@@ -1,0 +1,118 @@
+﻿<Page x:Class="НикитенкоWPF2.Pages.CreatePatient"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:validators="clr-namespace:НикитенкоWPF2.ValidationRules"
+      Title="Новый пациент"
+      Background="{DynamicResource WindowBackground}">
+
+    <ScrollViewer>
+        <Grid Margin="40">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Новый пациент"
+                       FontSize="24"
+                       FontWeight="Medium"
+                       Foreground="{DynamicResource HeaderForeground}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,32"/>
+
+            <materialDesign:Card Grid.Row="1"
+                                 materialDesign:ShadowAssist.ShadowDepth="Depth1"
+                                 Background="{DynamicResource PanelBackground}"
+                                 Padding="32">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="250"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Имя:" 
+                               Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
+                    <TextBox Grid.Column="1" x:Name="NameBox"
+                             materialDesign:HintAssist.Hint="Обязательно">
+                        <TextBox.Text>
+                            <Binding Path="NewPatient.Name" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:RequiredRule/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+
+                    <TextBlock Grid.Row="1" Text="Фамилия:" 
+                               Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" x:Name="LastNameBox"
+                             materialDesign:HintAssist.Hint="Обязательно">
+                        <TextBox.Text>
+                            <Binding Path="NewPatient.LastName" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:RequiredRule/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+
+                    <TextBlock Grid.Row="2" Text="Отчество:" 
+                               Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
+                    <TextBox Grid.Row="2" Grid.Column="1"
+                             Text="{Binding NewPatient.MiddleName}"
+                             materialDesign:HintAssist.Hint="Не обязательно"/>
+
+                    <TextBlock Grid.Row="3" Text="Дата рождения:" 
+                               Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
+                    <DatePicker Grid.Row="3" Grid.Column="1"
+                                SelectedDate="{Binding NewPatient.Birthday}" />
+
+                    <TextBlock Grid.Row="4" Text="Телефон:" 
+                               Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" x:Name="PhoneBox"
+                             materialDesign:HintAssist.Hint="+7 (___) ___-__-__">
+                        <TextBox.Text>
+                            <Binding Path="NewPatient.PhoneNumber" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:PhoneRule/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                </Grid>
+            </materialDesign:Card>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,32,0,0">
+                <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                        Background="{DynamicResource PrimaryHueMidBrush}"
+                        Foreground="White"
+                        Click="AddPatient_Click"
+                        Width="200" Height="52" Margin="0,0,16,0">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="AccountPlus" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <TextBlock Text="Добавить" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                        BorderBrush="{DynamicResource SecondaryHueMidBrush}"
+                        Foreground="{DynamicResource SecondaryHueMidBrush}"
+                        Click="BackButton_Click"
+                        Width="200" Height="52">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="ArrowLeft" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <TextBlock Text="Назад" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>
