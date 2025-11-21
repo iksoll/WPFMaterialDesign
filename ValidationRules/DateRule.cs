@@ -9,7 +9,7 @@ namespace НикитенкоWPF2.ValidationRules
     {
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
-            var input = (value ?? "").ToString().Trim();
+            string input = value as string;
             if (string.IsNullOrEmpty(input))
                 return new ValidationResult(false, "Дата обязательна для заполнения");
 

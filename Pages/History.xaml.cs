@@ -44,5 +44,10 @@ namespace НикитенкоWPF2.Pages
         {
             NavigationService.GoBack();
         }
+
+        private void DateBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
     }
 }

@@ -72,8 +72,15 @@
 
                     <TextBlock Grid.Row="3" Text="Дата рождения:" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
-                    <DatePicker Grid.Row="3" Grid.Column="1"
-                                SelectedDate="{Binding NewPatient.Birthday}" />
+                    <TextBox x:Name="DateBox" materialDesign:HintAssist.Hint="дд.мм.гггг" Grid.Row="3" Grid.Column="1" TextChanged="DateBox_TextChanged">
+                        <TextBox.Text>
+                            <Binding Path="NewPatient.Birthday" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:DateRule/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
                     <TextBlock Grid.Row="4" Text="Телефон:" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
@@ -97,7 +104,7 @@
                         Click="AddPatient_Click"
                         Width="200" Height="52" Margin="0,0,16,0">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="AccountPlus" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <materialDesign:PackIcon Kind="AccountPlus" Margin="0,0,12,0"/>
                         <TextBlock Text="Добавить" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
@@ -108,7 +115,7 @@
                         Click="BackButton_Click"
                         Width="200" Height="52">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="ArrowLeft" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <materialDesign:PackIcon Kind="ArrowLeft" Margin="0,0,12,0"/>
                         <TextBlock Text="Назад" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>

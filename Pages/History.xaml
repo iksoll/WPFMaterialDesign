@@ -11,6 +11,10 @@
             <ColumnDefinition Width="350"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
 
         <materialDesign:Card Grid.Column="0" Margin="0,0,16,0"
                              materialDesign:ShadowAssist.ShadowDepth="Depth1"
@@ -61,7 +65,7 @@
                     <TextBlock Text="Дата приёма" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
                     <TextBox x:Name="DateBox"
-                             materialDesign:HintAssist.Hint="дд.мм.гггг">
+                             materialDesign:HintAssist.Hint="дд.мм.гггг" TextChanged="DateBox_TextChanged">
                         <TextBox.Text>
                             <Binding Path="NewAppointment.Date" UpdateSourceTrigger="PropertyChanged">
                                 <Binding.ValidationRules>
@@ -73,10 +77,16 @@
 
                     <TextBlock Text="Диагноз" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14" Margin="0,16,0,0"/>
-                    <TextBox x:Name="DiagnosisBox"
-                             materialDesign:HintAssist.Hint="Обязательно"
-                             Text="{Binding NewAppointment.Diagnosis}"
-                             Height="60" AcceptsReturn="True" TextWrapping="Wrap"/>
+                    <TextBlock Text="Диагноз" Foreground="{DynamicResource SecondaryForeground}" FontSize="14" Margin="0,16,0,0"/>
+                    <TextBox x:Name="DiagnosisBox" materialDesign:HintAssist.Hint="Обязательно">
+                        <TextBox.Text>
+                            <Binding Path="NewAppointment.Diagnosis" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:RequiredRule/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
                     <TextBlock Text="Рекомендации" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14" Margin="0,16,0,0"/>
@@ -121,15 +131,14 @@
             </StackPanel>
         </materialDesign:Card>
 
-        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" 
-                    VerticalAlignment="Bottom" Margin="0,24,0,0">
+        <StackPanel Grid.ColumnSpan="2" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Style="{StaticResource MaterialDesignRaisedButton}"
                     Background="{DynamicResource PrimaryHueMidBrush}"
                     Foreground="White"
                     Click="SaveAppointmentButton_Click"
                     Width="220" Height="52" Margin="0,0,16,0">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Stethoscope" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="Stethoscope" Margin="0,0,12,0"/>
                     <TextBlock Text="Сохранить приём" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -140,7 +149,7 @@
                     Click="BackButton_Click"
                     Width="220" Height="52">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="ArrowLeft" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="ArrowLeft" Margin="0,0,12,0"/>
                     <TextBlock Text="Назад" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>

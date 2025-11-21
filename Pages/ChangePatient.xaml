@@ -90,7 +90,7 @@
                         Click="UpdatePatient_Click"
                         Width="200" Height="52" Margin="0,0,16,0">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="ContentSave" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <materialDesign:PackIcon Kind="ContentSave" Margin="0,0,12,0"/>
                         <TextBlock Text="Сохранить" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
@@ -101,7 +101,7 @@
                         Click="BackButton_Click"
                         Width="200" Height="52">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="ArrowLeft" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <materialDesign:PackIcon Kind="ArrowLeft" Margin="0,0,12,0"/>
                         <TextBlock Text="Назад" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>

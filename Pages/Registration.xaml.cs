@@ -32,6 +32,9 @@ namespace НикитенкоWPF2.Pages
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
+            string password = PasswordBox.Password; 
+            string confirm = ConfirmBox.Password;  
+
             var random = new Random();
             int id;
             do
@@ -40,15 +43,13 @@ namespace НикитенкоWPF2.Pages
             } while (File.Exists($"JSON/D_{id:D5}.json"));
 
             NewDoctor.Id = id;
-            NewDoctor.Password = RegisterPassword;
+            NewDoctor.Password = password;
 
             string json = JsonSerializer.Serialize(NewDoctor, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText($"JSON/D_{id:D5}.json", json);
 
             MessageBox.Show($"Врач зарегистрирован! ID: {id}");
             NewDoctor = new Doctor();
-            RegisterPassword = "";
-            RegisterConfirmPassword = "";
         }
 
         private void AutorizationButton_Click(object sender, RoutedEventArgs e)

@@ -44,7 +44,7 @@
                     Click="LoginDoctor_Click"
                     Height="52" Margin="0,0,0,16">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Login" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="Login" Margin="0,0,12,0"/>
                     <TextBlock Text="Войти" FontSize="16" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -55,7 +55,7 @@
                     Click="RegisterButton_Click"
                     Height="52">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="AccountPlus" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="AccountPlus" Margin="0,0,12,0"/>
                     <TextBlock Text="Регистрация" FontSize="16" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>

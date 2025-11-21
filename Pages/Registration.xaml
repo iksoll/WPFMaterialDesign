@@ -73,9 +73,15 @@
 
                     <TextBlock Grid.Row="3" Text="Специальность:" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
-                    <TextBox Grid.Row="3" Grid.Column="1"
-                             Text="{Binding NewDoctor.Specialisation}"
-                             materialDesign:HintAssist.Hint="Например: Терапевт"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" materialDesign:HintAssist.Hint="Например: Терапевт">
+                        <TextBox.Text>
+                            <Binding Path="NewDoctor.Specialisation" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:RequiredRule/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
 
                     <TextBlock Grid.Row="4" Text="Пароль:" 
                                Foreground="{DynamicResource SecondaryForeground}" FontSize="14"/>
@@ -96,7 +102,7 @@
                         Click="RegisterButton_Click"
                         Width="200" Height="52" Margin="0,0,16,0">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="Check" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <materialDesign:PackIcon Kind="Check" Margin="0,0,12,0"/>
                         <TextBlock Text="Зарегистрировать" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
@@ -107,7 +113,7 @@
                         Click="AutorizationButton_Click"
                         Width="200" Height="52">
                     <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="ArrowLeft" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                        <materialDesign:PackIcon Kind="ArrowLeft" Margin="0,0,12,0"/>
                         <TextBlock Text="Назад" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>

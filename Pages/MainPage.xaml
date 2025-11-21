@@ -68,7 +68,7 @@
                     Click="StartAppointmentButton_Click"
                     Margin="8,0">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Stethoscope" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="Stethoscope" Margin="0,0,12,0"/>
                     <TextBlock Text="Начать приём" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -79,7 +79,7 @@
                     Click="EditPatientButton_Click"
                     Margin="8,0">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Pencil" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="Pencil" Margin="0,0,12,0"/>
                     <TextBlock Text="Изменить" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -90,7 +90,7 @@
                     Click="DeletePatientButton_Click"
                     Margin="8,0">
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Delete" Style="{StaticResource DefaultIconStyle}" Margin="0,0,12,0"/>
+                    <materialDesign:PackIcon Kind="Delete" Margin="0,0,12,0"/>
                     <TextBlock Text="Удалить" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
